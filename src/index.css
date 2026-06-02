@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-nexus-bg: #0A0E1A;
+  --color-nexus-card: #11151F;
+  --color-nexus-cyan: #00E5FF;
+  --color-nexus-purple: #A78BFA;
+  --color-nexus-text: #F5F5F7;
+}
+
+@layer base {
+  body {
+    @apply bg-nexus-bg text-nexus-text font-sans antialiased overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 1rem);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 1rem);
+  }
+  .p-safe {
+    padding: env(safe-area-inset-top, 1rem) env(safe-area-inset-right, 1rem) env(safe-area-inset-bottom, 1rem) env(safe-area-inset-left, 1rem);
+  }
+  .glass-card {
+    @apply bg-nexus-card/60 backdrop-blur-xl border border-white/10 shadow-xl rounded-[20px];
+  }
+  .glass-nav {
+    @apply bg-nexus-bg/80 backdrop-blur-xl border-t border-white/10;
+  }
+  /* Remove native date picker icon in input */
+  .format-date::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.5;
+    cursor: pointer;
+  }
+  .glass-input {
+    @apply bg-white/5 border border-white/10 rounded-[12px] px-4 py-3 w-full text-nexus-text focus:border-nexus-cyan focus:ring-1 focus:ring-nexus-cyan focus:outline-none transition-all duration-300 placeholder:text-white/30;
+  }
+  .glass-button {
+    @apply bg-white/10 border border-white/20 rounded-[12px] px-6 py-3 font-medium hover:bg-white/20 active:bg-white/5 transition-all duration-300;
+  }
+  .glass-button-primary {
+    @apply bg-nexus-cyan text-nexus-bg font-medium rounded-[12px] px-6 py-3 shadow-[0_0_15px_rgba(0,229,255,0.3)] hover:shadow-[0_0_25px_rgba(0,229,255,0.5)] transition-all duration-300 disabled:opacity-50 disabled:shadow-none;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-nexus-cyan to-nexus-purple bg-clip-text text-transparent;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
